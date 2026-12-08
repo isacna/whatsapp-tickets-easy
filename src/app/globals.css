@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f6f3;
+  --foreground: #14201a;
+  --surface: #ffffff;
+  --line: #dde3dc;
+  --muted: #5b6b62;
+  --accent: #128c4a;
+  --accent-ink: #ffffff;
+  --ok: #138a45;
+  --warn: #b26a00;
+  --danger: #c62828;
+  --checker: #e9ece8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d1411;
+    --foreground: #e7eee9;
+    --surface: #151e19;
+    --line: #26332c;
+    --muted: #98a89f;
+    --accent: #25d366;
+    --accent-ink: #062b14;
+    --ok: #4ade80;
+    --warn: #f5b041;
+    --danger: #f87171;
+    --checker: #1c2721;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@layer components {
+  .field {
+    @apply rounded-lg border border-line bg-background px-3 py-2 text-sm outline-none focus:border-accent;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg border border-line px-4 py-2.5 text-sm font-semibold transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-transparent bg-accent text-[var(--accent-ink)] hover:brightness-110;
+  }
+  .seg {
+    @apply rounded-lg border border-line px-3 py-2 text-sm transition hover:border-accent disabled:opacity-40;
+  }
+  .seg-on {
+    @apply border-accent bg-accent/15 font-semibold;
+  }
+  .checker {
+    background-color: var(--surface);
+    background-image: conic-gradient(var(--checker) 25%, transparent 0 50%, var(--checker) 0 75%, transparent 0);
+    background-size: 20px 20px;
+  }
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
