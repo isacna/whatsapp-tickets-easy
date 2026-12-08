@@ -55,7 +55,7 @@ WhatsApp Web/Desktop.
 ### 1. Só o editor (figurinhas sem som e MP4 para criar no WhatsApp)
 
 ```bash
-git clone <url-deste-repositório>
+git clone https://github.com/isacna/whatsapp-tickets-easy.git
 cd whatsapp-tickets-easy
 npm install        # instala tudo e copia o ffmpeg.wasm para public/ffmpeg
 npm run dev        # abre em http://localhost:3000
